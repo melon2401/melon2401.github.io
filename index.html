@@ -773,7 +773,7 @@ function frogTarget(){
   const mr=mate.getBoundingClientRect();
   if(mr.top<innerHeight*.9 && mr.bottom>0){ return {x:mr.left-16, y:mr.bottom-4, love:true} }
   if(scrollY<innerHeight*.35){ const L=lotusPos(); return {x:L.x+L.s*1.45, y:L.y+L.s*.33-scrollY, love:false} }
-  if(fine&&mouseIn) return {x:innerWidth-(innerWidth>900?64:34), y:Math.min(innerHeight-40,Math.max(110,my+30)), love:false};
+  if(fine&&mouseIn){ let tx=mx-70; const lo=innerWidth*.36, hi=innerWidth*.64; if(tx>lo&&tx<hi) tx=(tx-lo<hi-tx)?lo:hi; tx=Math.min(innerWidth-40,Math.max(40,tx)); return {x:tx, y:Math.min(innerHeight-20,Math.max(100,my+60)), love:false}; }
   return {x:innerWidth-(innerWidth>900?64:34), y:innerHeight-60, love:false};
 }
 function startHop(tx,ty,big){ const dx=tx-F.x, dy=ty-F.y, d=Math.hypot(dx,dy); const maxL=big?260:190; const k=d>maxL?maxL/d:1;
