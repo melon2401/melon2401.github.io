@@ -535,8 +535,8 @@ function drawLotus(t){
   bloom+= (bloomT-bloom)*.045;
   const lean=(smx-W/2)/W*.18;
   // reflection
-  cx.save(); cx.translate(0,y*1.38); cx.scale(1,-.3); cx.globalAlpha=0; cx.filter='blur(3px)';
-  cx.restore(); cx.filter='none'; cx.globalAlpha=1;
+  cx.save(); cx.translate(0,y*1.42+s*.3); cx.scale(1,-.42); cx.filter='blur(2.5px)';
+  drawFlower(x,y,s,t,lean,true); cx.restore(); cx.filter='none'; cx.globalAlpha=1;
   // shadow pad under lotus
   drawPad(x-s*.04,y+s*.06,s*.95,0.3+lean,t,true);
   drawPad(x+s*1.45,y+s*.34,s*.3,2.2,t*1.3,true);
@@ -560,7 +560,7 @@ function inkPetal(x,y,ang,len,wid,cols,alpha,refl,shade){
   const shape=(j,k)=>{cx.beginPath(); cx.moveTo(0,0); cx.bezierCurveTo(-w*1.05+j,-l*.28,-w*.62+j,-l*.8*k,0,-l*k); cx.bezierCurveTo(w*.62+j,-l*.8*k,w*1.05+j,-l*.28,0,0);};
   const g=cx.createLinearGradient(0,0,0,-l); g.addColorStop(0,'#f4f2e2'); g.addColorStop(.18,cols[0]); g.addColorStop(.6,cols[1]); g.addColorStop(1,cols[2]);
   shape(1.6,.985); cx.globalAlpha=alpha*.32; cx.fillStyle=g; cx.fill();   // see-through bleed
-  shape(0,1); cx.globalAlpha=alpha*.95; cx.fill();
+  shape(0,1); cx.globalAlpha=alpha*.98; cx.fill();
   if(!refl){
     cx.save(); cx.clip();
     if(shade){ cx.globalAlpha=alpha*shade; cx.fillStyle='#b75a7f'; cx.fillRect(-w*1.2,-l,w*2.4,l); }
@@ -575,17 +575,30 @@ function inkPetal(x,y,ang,len,wid,cols,alpha,refl,shade){
   }
   cx.restore(); cx.globalAlpha=1;
 }
+// three rings of petals fanned from one base (like the little nav lotus), painted solid
+const RINGS=[
+  {n:7,l:1.0, w:.37,col:['#fceef3','#f0b3c8','#dc7a9f'],sp:1.0, base:.25,shade:.06},
+  {n:6,l:.8,  w:.39,col:['#fef4f7','#f5c6d5','#e692b1'],sp:.78,base:.2, shade:.03},
+  {n:5,l:.6,  w:.43,col:['#fffafb','#f9d9e3','#eeaec6'],sp:.5, base:.14,shade:0},
+];
+RINGS.forEach((r,li)=>{r.ph=[];for(let i=0;i<r.n;i++) r.ph.push(R()*6.28)});
 function drawFlower(x,y,s,t,lean,refl){
-  const open=.92+bloom*.22;
-  const draw=row=>{ for(const p of PET){ if(p.row!==row) continue; const sway=Math.sin(t*.9+p.ph)*.025;
-    inkPetal(x+Math.sin(p.a)*s*.04, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l*(1-Math.abs(p.a)*.04*bloom), p.w, PCOL[row], refl?.8:1, refl, row===0?.07:0) } };
-  draw(0); draw(1);
-  // stamens peeking out of the cup
-  if(!refl){ cx.lineWidth=.9; for(let i=0;i<9;i++){ const a=-.6+i*.12; const r=s*(.2+(i%2)*.05)*(.8+bloom*.3);
-    const bx=x+Math.sin(a)*s*.05, by=y-s*.2, ex=x+Math.sin(a)*r*1.1, ey=y-s*.36-Math.cos(a)*r*.6;
-    cx.strokeStyle='rgba(205,165,80,.6)'; cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(ex,ey); cx.stroke(); cx.fillStyle='rgba(226,190,95,.85)'; cx.beginPath(); cx.arc(ex,ey,1.3,0,6.28); cx.fill(); } }
-  draw(2);
+  const open=.6+bloom*.4, A=refl?.22:1;
+  RINGS.forEach((r,li)=>{
+    for(let i=0;i<r.n;i++){
+      const a=(i/r.n)*Math.PI*2+li*.4+t*.015*(li%2?1:-1);
+      const ang=Math.sin(a)*(r.base+open*r.sp)+lean*(1-li*.25)+Math.sin(t*.9+r.ph[i])*.02;
+      const len=s*r.l*(1-Math.abs(Math.sin(a))*.08);
+      inkPetal(x,y+s*.02*li,ang,len,r.w,r.col,A,refl,r.shade*(Math.cos(a)<0?1.6:.6));
+    }
+    if(li===1&&!refl){ // fine golden stamens between the middle and inner rings
+      cx.lineWidth=.9; for(let k=0;k<9;k++){ const aa=-.55+k*.1375; const rr=s*(.17+(k%2)*.04)*(.85+bloom*.3);
+        const bx=x+Math.sin(aa)*s*.04, by=y-s*.16, ex=x+Math.sin(aa)*rr*1.15, ey=y-s*.3-Math.cos(aa)*rr*.55;
+        cx.globalAlpha=1; cx.strokeStyle='rgba(205,165,80,.6)'; cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(ex,ey); cx.stroke();
+        cx.fillStyle='rgba(226,190,95,.9)'; cx.beginPath(); cx.arc(ex,ey,1.3,0,6.28); cx.fill(); } }
+  });
   if(!refl&&bloom>.6){ const gl=cx.createRadialGradient(x,y-s*.4,0,x,y-s*.4,s*1.1); gl.addColorStop(0,'rgba(255,240,245,'+((bloom-.6)*.45).toFixed(3)+')'); gl.addColorStop(1,'rgba(255,240,245,0)'); cx.fillStyle=gl; cx.fillRect(x-s*1.2,y-s*1.5,s*2.4,s*2.4); }
+  cx.globalAlpha=1;
 }
 // green brush-stroke swirls either side, gently waving
 function swirl(x,y,dir,len,t,col,wv){
