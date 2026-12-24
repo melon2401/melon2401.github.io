@@ -541,23 +541,23 @@ function drawLotus(t){
   cx.save(); cx.translate(0,y*1.42+s*.3); cx.scale(1,-.42); cx.filter='blur(2.5px)';
   drawFlower(x,y,s,t,lean,true); cx.restore(); cx.filter='none'; cx.globalAlpha=1;
   // shadow pad under lotus
-  drawPad(x-s*.04,y+s*.08,s*1.05,0.3+lean,t,true);
-  drawPad(x+s*1.45,y+s*.34,s*.3,2.2,t*1.3,true);
+  drawPad(x-s*.04,y+s*.08,s*1.25,0.3+lean,t,true);
+  drawPad(x+s*1.75,y+s*.34,s*.3,2.2,t*1.3,true);
   drawFlower(x,y,s,t,lean,false);
   return near;
 }
 // a hand-painted lotus: 12 pointed petals, front view, inked edges
-const PET=[ // a: angle from vertical, l: length, w: width, row: 0 back / 1 mid / 2 front, dy: base offset
-  {a:-1.5,l:.72,w:.34,row:0,dy:.06},{a:1.5,l:.72,w:.34,row:0,dy:.06},
-  {a:-1.12,l:.84,w:.34,row:0,dy:.03},{a:1.12,l:.84,w:.34,row:0,dy:.03},
-  {a:-.74,l:.95,w:.34,row:0,dy:.01},{a:.74,l:.95,w:.34,row:0,dy:.01},
-  {a:-.36,l:1.02,w:.34,row:0,dy:0},{a:.36,l:1.02,w:.34,row:0,dy:0},
-  {a:0,l:1.06,w:.35,row:0,dy:0},
-  {a:-.95,l:.8,w:.36,row:1,dy:.06},{a:.95,l:.8,w:.36,row:1,dy:.06},
-  {a:-.52,l:.88,w:.36,row:1,dy:.04},{a:.52,l:.88,w:.36,row:1,dy:.04},
-  {a:-1.28,l:.62,w:.38,row:2,dy:.13},{a:1.28,l:.62,w:.38,row:2,dy:.13},
-  {a:-.74,l:.64,w:.4,row:2,dy:.16},{a:.74,l:.64,w:.4,row:2,dy:.16},
-  {a:-.24,l:.6,w:.42,row:2,dy:.19},{a:.24,l:.6,w:.42,row:2,dy:.19},
+const PET=[ // wide wingspan: outer petals longest, centre petals short
+  {a:-1.55,l:1.02,w:.32,row:0,dy:.06},{a:1.55,l:1.02,w:.32,row:0,dy:.06},
+  {a:-1.18,l:.96,w:.33,row:0,dy:.03},{a:1.18,l:.96,w:.33,row:0,dy:.03},
+  {a:-.8,l:.86,w:.34,row:0,dy:.01},{a:.8,l:.86,w:.34,row:0,dy:.01},
+  {a:-.4,l:.76,w:.35,row:0,dy:0},{a:.4,l:.76,w:.35,row:0,dy:0},
+  {a:0,l:.7,w:.36,row:0,dy:0},
+  {a:-1.0,l:.84,w:.36,row:1,dy:.06},{a:1.0,l:.84,w:.36,row:1,dy:.06},
+  {a:-.55,l:.7,w:.37,row:1,dy:.04},{a:.55,l:.7,w:.37,row:1,dy:.04},
+  {a:-1.35,l:.78,w:.38,row:2,dy:.13},{a:1.35,l:.78,w:.38,row:2,dy:.13},
+  {a:-.8,l:.62,w:.4,row:2,dy:.16},{a:.8,l:.62,w:.4,row:2,dy:.16},
+  {a:-.26,l:.5,w:.44,row:2,dy:.19},{a:.26,l:.5,w:.44,row:2,dy:.19},
 ];
 PET.forEach(p=>p.ph=R()*6.28);
 const PCOL=[['#fdf3f6','#f6cad8','#e58aab'],['#fff7f9','#f8d4df','#eb9cb9'],['#fffbfc','#fadde6','#efacc4']];
@@ -608,15 +608,17 @@ function drawCenter(x,y,s,t){
   for(let k=0;k<9;k++){ const a=k/8*6.28, r=k===8?0:pw*.58; cx.beginPath(); cx.ellipse(x+Math.cos(a)*r,py+Math.sin(a)*r*.42,pw*.09,pw*.045,0,0,6.28); cx.fill(); }
 }
 function drawFlower(x,y,s,t,lean,refl){
-  const open=.72+bloom*.5, A=refl?.22:1;
+  cx.save(); cx.translate(x,y); cx.scale(1.22,.84); cx.translate(-x,-y); // stretch sideways for a wide wingspan
+  const open=.8+bloom*.32, A=refl?.22:1;
   const draw=row=>{ for(const p of PET){ if(p.row!==row) continue; const sway=Math.sin(t*.9+p.ph)*.022;
     inkPetal(x+Math.sin(p.a)*s*.05*bloom, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l*(1-Math.abs(p.a)*.05*bloom), p.w, PCOL[row], A, refl, row===0?.07:0) } };
   draw(0); draw(1);
   if(!refl){ cx.lineWidth=.9; for(let i=0;i<13;i++){ const a=-.75+i*.125; const r=s*(.2+(i%2)*.05)*(.85+bloom*.35);
-    const bx=x+Math.sin(a)*s*.05, by=y-s*.12, ex=x+Math.sin(a)*r*1.25, ey=y-s*.28-Math.cos(a)*r*.55;
+    const bx=x+Math.sin(a)*s*.05, by=y-s*.1, ex=x+Math.sin(a)*r*1.25, ey=y-s*.22-Math.cos(a)*r*.45;
     cx.globalAlpha=1; cx.strokeStyle='rgba(205,165,80,.65)'; cx.beginPath(); cx.moveTo(bx,by); cx.quadraticCurveTo((bx+ex)/2,ey+s*.02,ex,ey); cx.stroke();
     cx.fillStyle='rgba(230,190,90,.95)'; cx.beginPath(); cx.arc(ex,ey,1.5,0,6.28); cx.fill(); } }
   draw(2);
+  cx.restore();
   if(!refl&&bloom>.7){ const gl=cx.createRadialGradient(x,y-s*.4,0,x,y-s*.4,s*1.1); gl.addColorStop(0,'rgba(255,240,245,'+((bloom-.7)*.4).toFixed(3)+')'); gl.addColorStop(1,'rgba(255,240,245,0)'); cx.fillStyle=gl; cx.fillRect(x-s*1.2,y-s*1.5,s*2.4,s*2.4); }
   cx.globalAlpha=1;
 }
@@ -834,7 +836,7 @@ let frogInit=false, idleSince=performance.now();
 function frogTarget(){
   const mr=mate.getBoundingClientRect();
   if(mr.top<innerHeight*.9 && mr.bottom>0){ return {x:mr.left-16, y:mr.bottom-4, love:true} }
-  if(scrollY<innerHeight*.35){ const L=lotusPos(); return {x:L.x+L.s*1.45, y:L.y+L.s*.33-scrollY, love:false} }
+  if(scrollY<innerHeight*.35){ const L=lotusPos(); return {x:L.x+L.s*1.75, y:L.y+L.s*.33-scrollY, love:false} }
   if(fine&&mouseIn){ let tx=mx-70; const lo=innerWidth*.36, hi=innerWidth*.64; if(tx>lo&&tx<hi) tx=(tx-lo<hi-tx)?lo:hi; tx=Math.min(innerWidth-40,Math.max(40,tx)); return {x:tx, y:Math.min(innerHeight-20,Math.max(100,my+60)), love:false}; }
   return {x:innerWidth-(innerWidth>900?64:34), y:innerHeight-60, love:false};
 }
