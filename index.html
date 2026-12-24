@@ -265,7 +265,8 @@ body.has-cursor #game{cursor:none}
   <section id="seed" data-sec="seed">
     <div class="wash" style="width:420px;height:420px;background:var(--pink3);right:4%;top:60px"></div>
     <div class="wash" style="width:360px;height:360px;background:var(--matcha3);left:2%;bottom:0"></div>
-    <div class="label rv"><span class="n">01</span> seed — about <span class="line"></span></div>
+    <div class="label rv"><span class="n">01</span> seed <span class="line"></span></div>
+    <h2 class="rv scr" data-text="about">about</h2>
     <p class="lede rv">i'm a cs student at the university of waterloo building <span class="hl">practical ai</span> — retrieval systems, rl fine-tuning and evaluation — along with the <span class="hlg">full-stack software</span> around it. most recently at cogitx ai.</p>
     <div class="facts rv">
       <div class="fact" data-cur="scan" data-tag="SCHOOL"><div class="k">school</div><div class="v">uwaterloo, bcs honours co-op</div></div>
@@ -503,7 +504,7 @@ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(); const x=e.cl
   for(let k=0;k<3;k++) ripples.push({x,y,t:-k*.18,max:140+k*40});
   const L=lotusPos(); if(Math.hypot(x-L.x,(y-L.y)*1.4)<L.s*.9){burst=1; dropPetals(e.clientX,e.clientY,18); log('click lotus · petals released')} else log('ripple @ '+Math.round(x)+','+Math.round(y));
 });
-function lotusPos(){const s=Math.min(W*.2,H*.31,235); return {x:W/2+(smx-W/2)*.025, y:H*.6, s}}
+function lotusPos(){const s=Math.min(W*.19,H*.3,220); return {x:W/2+(smx-W/2)*.025, y:H*.6, s}}
 
 function petal(x,y,ang,len,wid,cols,shade,alpha){
   cx.save(); cx.translate(x,y); cx.rotate(ang);
@@ -534,99 +535,61 @@ function petal(x,y,ang,len,wid,cols,shade,alpha){
 function drawLotus(t){
   const L=lotusPos(); const {x,y,s}=L;
   const near=mouseIn&&hovered?Math.max(0,1-Math.hypot(mx-x,my-cv.getBoundingClientRect().top-y)/(s*3.2)):0;
-  bloomT=.55+near*.45+burst*.3; burst*=.96;
+  bloomT=.42+near*.58+burst*.3; burst*=.96;
   bloom+= (bloomT-bloom)*.045;
   const lean=(smx-W/2)/W*.18;
   // reflection
   cx.save(); cx.translate(0,y*1.42+s*.3); cx.scale(1,-.42); cx.filter='blur(2.5px)';
   drawFlower(x,y,s,t,lean,true); cx.restore(); cx.filter='none'; cx.globalAlpha=1;
   // shadow pad under lotus
-  drawPad(x-s*.04,y+s*.1,s*1.15,0.3+lean,t,true);
-  drawPad(x+s*1.75,y+s*.34,s*.3,2.2,t*1.3,true);
+  drawPad(x-s*.04,y+s*.06,s*.95,0.3+lean,t,true);
+  drawPad(x+s*1.45,y+s*.34,s*.3,2.2,t*1.3,true);
   drawFlower(x,y,s,t,lean,false);
   return near;
 }
 // a hand-painted lotus: 12 pointed petals, front view, inked edges
-const PET=[ // a: angle from vertical, l: length, w: width, b: curl of the tip (toward upright), row, dy
-  {a:0,l:.95,w:.36,b:0,row:0,dy:0},
-  {a:-.48,l:.9,w:.37,b:.1,row:0,dy:.01},{a:.48,l:.9,w:.37,b:-.1,row:0,dy:.01},
-  {a:-.95,l:.9,w:.37,b:.18,row:0,dy:.03},{a:.95,l:.9,w:.37,b:-.18,row:0,dy:.03},
-  {a:-1.32,l:.96,w:.33,b:.3,row:1,dy:.08},{a:1.32,l:.96,w:.33,b:-.3,row:1,dy:.08},
-  {a:-.72,l:.76,w:.4,b:.08,row:1,dy:.06},{a:.72,l:.76,w:.4,b:-.08,row:1,dy:.06},
-  {a:-1.64,l:1.02,w:.29,b:.42,row:2,dy:.14},{a:1.64,l:1.02,w:.29,b:-.42,row:2,dy:.14},
-  {a:-.42,l:.6,w:.46,b:.04,row:2,dy:.16},{a:.42,l:.6,w:.46,b:-.04,row:2,dy:.16},
-  {a:0,l:.5,w:.5,b:0,row:2,dy:.18},
+const PET=[ // a: angle from vertical, l: length, w: width, row: 0 back / 1 mid / 2 front, dy: base offset
+  {a:-1.22,l:.78,w:.34,row:0,dy:.05},{a:1.22,l:.78,w:.34,row:0,dy:.05},
+  {a:-.72,l:.96,w:.34,row:0,dy:0},{a:.72,l:.96,w:.34,row:0,dy:0},
+  {a:0,l:1.04,w:.35,row:0,dy:0},
+  {a:-.36,l:.9,w:.36,row:1,dy:.02},{a:.36,l:.9,w:.36,row:1,dy:.02},
+  {a:-.95,l:.7,w:.38,row:2,dy:.12},{a:.95,l:.7,w:.38,row:2,dy:.12},
+  {a:-.2,l:.62,w:.42,row:2,dy:.16},{a:.2,l:.62,w:.42,row:2,dy:.16},
 ];
 PET.forEach(p=>p.ph=R()*6.28);
-const PCOL=[['#fdf3f6','#f6cad8','#e58aab'],['#fff7f9','#f8d4df','#eb9cb9'],['#fffbfc','#fadde6','#efacc4']];
-function inkPetal(x,y,ang,len,wid,cols,alpha,refl,shade,bend){
-  bend=bend||0;
+const PCOL=[['#fffafa','#f9dbe4','#ec9fbb'],['#fffbfc','#fae1e9','#eea8c1'],['#ffffff','#fbe6ed','#f0b1c7']];
+function inkPetal(x,y,ang,len,wid,cols,alpha,refl,shade){
   cx.save(); cx.translate(x,y); cx.rotate(ang);
   const l=len,w=wid*len;
-  // curved midline (quadratic) with a pointed, full-bellied width profile
-  const N=22, L=[], Rr=[];
-  for(let k=0;k<=N;k++){ const u=k/N;
-    const mx=2*(1-u)*u*(bend*l*.08)+u*u*(bend*l*.34), my=-l*u;
-    const dx=2*(1-u)*(bend*l*.08)+2*u*(bend*l*.34-bend*l*.08), dy=-l; const nl=Math.hypot(dx,dy), nx=-dy/nl, ny=dx/nl;
-    const ww=w*Math.pow(Math.sin(Math.PI*Math.pow(u,.9)),1.15)*(1-u*.1);
-    L.push([mx-nx*ww,my-ny*ww]); Rr.push([mx+nx*ww,my+ny*ww]); }
-  const tipx=L[N][0], tipy=L[N][1];
-  const shape=(j)=>{ cx.beginPath(); cx.moveTo(0,0); for(const [a,b] of L) cx.lineTo(a+j,b); for(let k=N;k>=0;k--) cx.lineTo(Rr[k][0]+j,Rr[k][1]); cx.closePath(); };
-  const g=cx.createLinearGradient(0,0,tipx,tipy); g.addColorStop(0,'#f4f2e2'); g.addColorStop(.18,cols[0]); g.addColorStop(.6,cols[1]); g.addColorStop(1,cols[2]);
-  shape(1.6); cx.globalAlpha=alpha*.3; cx.fillStyle=g; cx.fill();     // see-through bleed
-  shape(0); cx.globalAlpha=alpha*.98; cx.fill();
+  const shape=(j,k)=>{cx.beginPath(); cx.moveTo(0,0); cx.bezierCurveTo(-w*1.05+j,-l*.28,-w*.62+j,-l*.8*k,0,-l*k); cx.bezierCurveTo(w*.62+j,-l*.8*k,w*1.05+j,-l*.28,0,0);};
+  const g=cx.createLinearGradient(0,0,0,-l); g.addColorStop(0,'#f4f2e2'); g.addColorStop(.18,cols[0]); g.addColorStop(.6,cols[1]); g.addColorStop(1,cols[2]);
+  shape(1.6,.985); cx.globalAlpha=alpha*.32; cx.fillStyle=g; cx.fill();   // see-through bleed
+  shape(0,1); cx.globalAlpha=alpha*.95; cx.fill();
   if(!refl){
     cx.save(); cx.clip();
-    if(shade){ cx.globalAlpha=alpha*shade; cx.fillStyle='#b75a7f'; cx.fillRect(-w*2,-l*1.1,w*4,l*1.2); }
-    const tg=cx.createRadialGradient(tipx,tipy,0,tipx,tipy,w*1.2); tg.addColorStop(0,'rgba(212,98,140,.5)'); tg.addColorStop(1,'rgba(212,98,140,0)');
-    cx.globalAlpha=alpha*.85; cx.fillStyle=tg; cx.fillRect(-w*2,-l*1.1,w*4,l*1.2);
-    // light down the middle + faint veins following the curve
-    cx.lineCap='round';
-    cx.save(); const fOK='filter' in CanvasRenderingContext2D.prototype; if(fOK) cx.filter='blur('+(w*.12).toFixed(1)+'px)'; cx.globalAlpha=alpha*(fOK?.35:.12); cx.strokeStyle='#ffffff'; cx.lineWidth=w*.28;
-    cx.beginPath(); cx.moveTo(0,-l*.1); cx.quadraticCurveTo(bend*l*.08,-l*.5,tipx*.8,tipy*.8); cx.stroke(); cx.restore();
-    cx.globalAlpha=alpha*.14; cx.strokeStyle='#c76a8e'; cx.lineWidth=.6;
-    for(const v of [-.55,-.25,.25,.55]){ cx.beginPath(); cx.moveTo(0,-l*.05); cx.quadraticCurveTo(bend*l*.08+v*w*.9,-l*.5,tipx+v*w*.15,tipy*.9); cx.stroke(); }
+    if(shade){ cx.globalAlpha=alpha*shade; cx.fillStyle='#b75a7f'; cx.fillRect(-w*1.2,-l,w*2.4,l); }
+    const tg=cx.createRadialGradient(0,-l,0,0,-l*.92,w*1.15); tg.addColorStop(0,'rgba(212,98,140,.5)'); tg.addColorStop(1,'rgba(212,98,140,0)');
+    cx.globalAlpha=alpha*.8; cx.fillStyle=tg; cx.fillRect(-w*1.2,-l,w*2.4,l);
+    const hg=cx.createLinearGradient(-w,0,w,0); hg.addColorStop(.32,'rgba(255,255,255,0)'); hg.addColorStop(.47,'rgba(255,255,255,.55)'); hg.addColorStop(.6,'rgba(255,255,255,0)');
+    cx.globalAlpha=alpha*.7; cx.fillStyle=hg; cx.fillRect(-w*1.2,-l,w*2.4,l*.9);
+    cx.globalAlpha=alpha*.13; cx.strokeStyle='#c76a8e'; cx.lineWidth=.6;
+    for(const v of [-2,-1,1,2]){cx.beginPath(); cx.moveTo(0,-l*.06); cx.quadraticCurveTo(v*w*.3,-l*.5,v*w*.09,-l*.9); cx.stroke()}
     cx.restore();
-    shape(0); cx.globalAlpha=alpha*.18; cx.strokeStyle='#c46489'; cx.lineWidth=.7; cx.stroke();
+    shape(0,1); cx.globalAlpha=alpha*.16; cx.strokeStyle='#c46489'; cx.lineWidth=.7; cx.stroke();
   }
   cx.restore(); cx.globalAlpha=1;
 }
-const RINGS=[
-  {n:6,l:1.0, w:.4, col:['#fceef3','#f0b3c8','#dc7a9f'],sp:1.05,base:.2,shade:.06},
-  {n:5,l:.8,  w:.42,col:['#fff6f9','#f6c9d7','#e795b3'],sp:.85, base:.12,shade:.02},
-];
-RINGS.forEach((r,li)=>{r.ph=[];for(let i=0;i<r.n;i++) r.ph.push(R()*6.28)});
-function drawCenter(x,y,s,t){
-  const py=y-s*(.3-bloom*.06), pw=s*(.13+bloom*.02);
-  // golden stamens fanning out around the pod
-  for(let k=0;k<30;k++){ const a=(k/30)*Math.PI*2; const back=Math.sin(a)<0;
-    const r0=pw*.85, r1=pw*(1.55+bloom*.45+(k%3)*.12);
-    const bx=x+Math.cos(a)*r0, by=py+Math.sin(a)*r0*.42+s*.02, ex=x+Math.cos(a)*r1, ey=py+Math.sin(a)*r1*.42-s*(.05+(k%2)*.02);
-    cx.globalAlpha=back?.7:.95; cx.strokeStyle='#d9b45e'; cx.lineWidth=1;
-    cx.beginPath(); cx.moveTo(bx,by); cx.quadraticCurveTo((bx+ex)/2,Math.min(by,ey)-s*.03,ex,ey); cx.stroke();
-    cx.fillStyle=k%2?'#f2cf6d':'#e6b84f'; cx.beginPath(); cx.ellipse(ex,ey,2.1,1.5,a,0,6.28); cx.fill(); }
-  cx.globalAlpha=1;
-  // seed pod: side band + flat top with seed holes
-  const sg=cx.createLinearGradient(0,py,0,py+s*.08); sg.addColorStop(0,'#c9cf86'); sg.addColorStop(1,'#a2ae62');
-  cx.fillStyle=sg; cx.beginPath(); cx.ellipse(x,py+s*.035,pw*.92,pw*.42,0,0,Math.PI); cx.lineTo(x-pw,py); cx.fill();
-  const tg=cx.createRadialGradient(x-pw*.3,py-pw*.15,1,x,py,pw); tg.addColorStop(0,'#f4f0b8'); tg.addColorStop(.65,'#dcdf98'); tg.addColorStop(1,'#bcc678');
-  cx.fillStyle=tg; cx.beginPath(); cx.ellipse(x,py,pw,pw*.42,0,0,6.28); cx.fill();
-  cx.strokeStyle='rgba(120,128,60,.35)'; cx.lineWidth=.8; cx.stroke();
-  cx.fillStyle='rgba(118,126,58,.55)';
-  for(let k=0;k<9;k++){ const a=k/8*6.28, r=k===8?0:pw*.58; cx.beginPath(); cx.ellipse(x+Math.cos(a)*r,py+Math.sin(a)*r*.42,pw*.09,pw*.045,0,0,6.28); cx.fill(); }
-}
 function drawFlower(x,y,s,t,lean,refl){
-  const open=.86+bloom*.2, A=refl?.22:1;
-  const draw=row=>{ for(const p of PET){ if(p.row!==row) continue; const sway=Math.sin(t*.9+p.ph)*.022;
-    inkPetal(x+Math.sin(p.a)*s*.05, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l, p.w, PCOL[row], A, refl, row===0?.07:0, p.b*(1-bloom*.35)) } };
+  const open=.78+bloom*.32;
+  const draw=row=>{ for(const p of PET){ if(p.row!==row) continue; const sway=Math.sin(t*.9+p.ph)*.025;
+    inkPetal(x+Math.sin(p.a)*s*.04, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l*(1-Math.abs(p.a)*.04*bloom), p.w, PCOL[row], refl?.22:1, refl, row===0?.07:0) } };
   draw(0); draw(1);
-  if(!refl){ cx.lineWidth=.9; for(let i=0;i<13;i++){ const a=-.75+i*.125; const r=s*(.2+(i%2)*.05)*(.85+bloom*.35);
-    const bx=x+Math.sin(a)*s*.05, by=y-s*.14, ex=x+Math.sin(a)*r*1.2, ey=y-s*.3-Math.cos(a)*r*.5;
-    cx.globalAlpha=1; cx.strokeStyle='rgba(205,165,80,.65)'; cx.beginPath(); cx.moveTo(bx,by); cx.quadraticCurveTo((bx+ex)/2,ey+s*.02,ex,ey); cx.stroke();
-    cx.fillStyle='rgba(230,190,90,.95)'; cx.beginPath(); cx.arc(ex,ey,1.5,0,6.28); cx.fill(); } }
+  // stamens peeking out of the cup
+  if(!refl){ cx.lineWidth=.9; for(let i=0;i<9;i++){ const a=-.6+i*.12; const r=s*(.2+(i%2)*.05)*(.8+bloom*.3);
+    const bx=x+Math.sin(a)*s*.05, by=y-s*.2, ex=x+Math.sin(a)*r*1.1, ey=y-s*.36-Math.cos(a)*r*.6;
+    cx.strokeStyle='rgba(205,165,80,.6)'; cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(ex,ey); cx.stroke(); cx.fillStyle='rgba(226,190,95,.85)'; cx.beginPath(); cx.arc(ex,ey,1.3,0,6.28); cx.fill(); } }
   draw(2);
-  if(!refl&&bloom>.7){ const gl=cx.createRadialGradient(x,y-s*.4,0,x,y-s*.4,s*1.1); gl.addColorStop(0,'rgba(255,240,245,'+((bloom-.7)*.4).toFixed(3)+')'); gl.addColorStop(1,'rgba(255,240,245,0)'); cx.fillStyle=gl; cx.fillRect(x-s*1.2,y-s*1.5,s*2.4,s*2.4); }
-  cx.globalAlpha=1;
+  if(!refl&&bloom>.6){ const gl=cx.createRadialGradient(x,y-s*.4,0,x,y-s*.4,s*1.1); gl.addColorStop(0,'rgba(255,240,245,'+((bloom-.6)*.45).toFixed(3)+')'); gl.addColorStop(1,'rgba(255,240,245,0)'); cx.fillStyle=gl; cx.fillRect(x-s*1.2,y-s*1.5,s*2.4,s*2.4); }
 }
 // green brush-stroke swirls either side, gently waving
 function swirl(x,y,dir,len,t,col,wv){
@@ -842,7 +805,7 @@ let frogInit=false, idleSince=performance.now();
 function frogTarget(){
   const mr=mate.getBoundingClientRect();
   if(mr.top<innerHeight*.9 && mr.bottom>0){ return {x:mr.left-16, y:mr.bottom-4, love:true} }
-  if(scrollY<innerHeight*.35){ const L=lotusPos(); return {x:L.x+L.s*1.75, y:L.y+L.s*.33-scrollY, love:false} }
+  if(scrollY<innerHeight*.35){ const L=lotusPos(); return {x:L.x+L.s*1.45, y:L.y+L.s*.33-scrollY, love:false} }
   if(fine&&mouseIn){ let tx=mx-70; const lo=innerWidth*.36, hi=innerWidth*.64; if(tx>lo&&tx<hi) tx=(tx-lo<hi-tx)?lo:hi; tx=Math.min(innerWidth-40,Math.max(40,tx)); return {x:tx, y:Math.min(innerHeight-20,Math.max(100,my+60)), love:false}; }
   return {x:innerWidth-(innerWidth>900?64:34), y:innerHeight-60, love:false};
 }
