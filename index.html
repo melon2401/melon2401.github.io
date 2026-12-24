@@ -387,7 +387,7 @@ body.has-cursor #game{cursor:none}
     <div class="label rv"><span class="n">04</span> petals <span class="line"></span></div>
     <h2 class="rv scr" data-text="skills">skills</h2>
     <div class="skills rv">
-      <div class="sk-row"><div class="k">languages</div><div class="sk"><button type="button" data-in="cogitx ai · pragava health · hookline · seatscout · uncanny">python</button><button type="button" data-in="hookline · seatscout · uncanny">javascript</button><button type="button" data-in="pragava health · seatscout">sql</button><button type="button">java</button><button type="button">c</button><button type="button">racket</button><button type="button" data-in="cogitx ai · hookline · seatscout">html / css</button></div></div>
+      <div class="sk-row"><div class="k">languages</div><div class="sk"><button type="button" data-in="cogitx ai · pragava health · hookline · seatscout · uncanny">python</button><button type="button" data-in="hookline · seatscout · uncanny">javascript</button><button type="button" data-in="pragava health · seatscout">sql</button><button type="button">java</button><button type="button">c</button><button type="button">c++</button><button type="button">c#</button><button type="button">racket</button><button type="button" data-in="cogitx ai · hookline · seatscout">html / css</button></div></div>
       <div class="sk-row"><div class="k">models</div><div class="sk"><button type="button" data-in="cogitx ai">gemma</button><button type="button" data-in="cogitx ai">qwen-7b</button><button type="button" data-in="uncanny">dinov3</button><button type="button" data-in="uncanny">waverep vit</button><button type="button" data-in="cogitx ai">word2vec</button><button type="button" data-in="hookline · uncanny">logistic regression</button></div></div>
       <div class="sk-row"><div class="k">ml + llms</div><div class="sk"><button type="button" data-in="cogitx ai">rag</button><button type="button" data-in="cogitx ai">grpo / rl fine-tuning</button><button type="button" data-in="cogitx ai">faiss</button><button type="button" data-in="cogitx ai">embeddings</button><button type="button" data-in="cogitx ai">llm evaluation</button><button type="button" data-in="uncanny">pytorch</button><button type="button" data-in="hookline · uncanny">scikit-learn</button><button type="button" data-in="uncanny">hugging face transformers</button><button type="button" data-in="uncanny">onnx runtime</button><button type="button" data-in="uncanny">webgpu</button><button type="button" data-in="uncanny">quantization</button></div></div>
       <div class="sk-row"><div class="k">data</div><div class="sk"><button type="button" data-in="pragava health">pandas</button><button type="button" data-in="pragava health · hookline · uncanny">numpy</button><button type="button" data-in="hookline">scipy</button><button type="button" data-in="pragava health">data validation</button><button type="button" data-in="seatscout">postgresql</button><button type="button" data-in="seatscout">sqlite</button></div></div>
@@ -884,7 +884,7 @@ function frogFrame(now,dt){
 }
 
 
-const BUILD='20261225020608';
+const BUILD='20261225020935';
 if(location.hostname.endsWith('github.io')){ const check=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{ v=v.trim();
     if(!v||v===BUILD) return; try{ if(sessionStorage.getItem('b')===v) return; sessionStorage.setItem('b',v) }catch(_){ return }
     await fetch(location.pathname,{cache:'reload'}); location.reload(); }).catch(()=>{});
