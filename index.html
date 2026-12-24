@@ -535,58 +535,55 @@ function drawLotus(t){
   bloom+= (bloomT-bloom)*.045;
   const lean=(smx-W/2)/W*.18;
   // reflection
-  cx.save(); cx.translate(0,y*1.38); cx.scale(1,-.3); cx.globalAlpha=.035; cx.filter='blur(3px)';
+  cx.save(); cx.translate(0,y*1.38); cx.scale(1,-.3); cx.globalAlpha=0; cx.filter='blur(3px)';
   drawFlower(x,y,s,t,lean,true); cx.restore(); cx.filter='none'; cx.globalAlpha=1;
   // shadow pad under lotus
-  drawTendrils(x,y,s,t);
+  drawPad(x-s*.04,y+s*.06,s*.95,0.3+lean,t,true);
   drawPad(x+s*1.45,y+s*.34,s*.3,2.2,t*1.3,true);
   drawFlower(x,y,s,t,lean,false);
   return near;
 }
 // a hand-painted lotus: 12 pointed petals, front view, inked edges
 const PET=[ // a: angle from vertical, l: length, w: width, row: 0 back / 1 mid / 2 front, dy: base offset
-  {a:-1.28,l:.74,w:.40,row:0,dy:.04},{a:1.28,l:.74,w:.40,row:0,dy:.04},
-  {a:-.78,l:.92,w:.40,row:0,dy:0},{a:.78,l:.92,w:.40,row:0,dy:0},
-  {a:0,l:1.0,w:.42,row:0,dy:0},
-  {a:-.42,l:.86,w:.42,row:1,dy:.02},{a:.42,l:.86,w:.42,row:1,dy:.02},
-  {a:-1.02,l:.66,w:.44,row:2,dy:.12},{a:1.02,l:.66,w:.44,row:2,dy:.12},
-  {a:-.32,l:.56,w:.5,row:2,dy:.16},{a:.32,l:.56,w:.5,row:2,dy:.16},
-  {a:0,l:.4,w:.62,row:2,dy:.2},
+  {a:-1.22,l:.78,w:.34,row:0,dy:.05},{a:1.22,l:.78,w:.34,row:0,dy:.05},
+  {a:-.72,l:.96,w:.34,row:0,dy:0},{a:.72,l:.96,w:.34,row:0,dy:0},
+  {a:0,l:1.04,w:.35,row:0,dy:0},
+  {a:-.36,l:.9,w:.36,row:1,dy:.02},{a:.36,l:.9,w:.36,row:1,dy:.02},
+  {a:-.95,l:.7,w:.38,row:2,dy:.12},{a:.95,l:.7,w:.38,row:2,dy:.12},
+  {a:-.2,l:.62,w:.42,row:2,dy:.16},{a:.2,l:.62,w:.42,row:2,dy:.16},
 ];
 PET.forEach(p=>p.ph=R()*6.28);
 const PCOL=[['#fffafa','#f9dbe4','#ec9fbb'],['#fffbfc','#fae1e9','#eea8c1'],['#ffffff','#fbe6ed','#f0b1c7']];
-function inkPetal(x,y,ang,len,wid,cols,alpha,refl){
+function inkPetal(x,y,ang,len,wid,cols,alpha,refl,shade){
   cx.save(); cx.translate(x,y); cx.rotate(ang);
   const l=len,w=wid*len;
-  const shape=(j)=>{cx.beginPath(); cx.moveTo(0,0); cx.bezierCurveTo(-w*1.1+j,-l*.3,-w*.78+j,-l*.78,0,-l); cx.bezierCurveTo(w*.78+j,-l*.78,w*1.1+j,-l*.3,0,0);};
-  const g=cx.createLinearGradient(0,0,0,-l); g.addColorStop(0,cols[0]); g.addColorStop(.55,cols[1]); g.addColorStop(1,cols[2]);
-  shape(1.4); cx.globalAlpha=alpha*.35; cx.fillStyle=g; cx.fill();      // see-through bleed
-  shape(0); cx.globalAlpha=alpha*.92; cx.fill();
+  const shape=(j,k)=>{cx.beginPath(); cx.moveTo(0,0); cx.bezierCurveTo(-w*1.05+j,-l*.28,-w*.62+j,-l*.8*k,0,-l*k); cx.bezierCurveTo(w*.62+j,-l*.8*k,w*1.05+j,-l*.28,0,0);};
+  const g=cx.createLinearGradient(0,0,0,-l); g.addColorStop(0,'#f4f2e2'); g.addColorStop(.18,cols[0]); g.addColorStop(.6,cols[1]); g.addColorStop(1,cols[2]);
+  shape(1.6,.985); cx.globalAlpha=alpha*.32; cx.fillStyle=g; cx.fill();   // see-through bleed
+  shape(0,1); cx.globalAlpha=alpha*.95; cx.fill();
   if(!refl){
     cx.save(); cx.clip();
-    const tg=cx.createRadialGradient(0,-l,0,0,-l*.9,w*1.2); tg.addColorStop(0,'rgba(220,105,145,.55)'); tg.addColorStop(1,'rgba(214,88,132,0)');
-    cx.globalAlpha=alpha*.75; cx.fillStyle=tg; cx.fillRect(-w*1.2,-l,w*2.4,l);
-    cx.globalAlpha=alpha*.3; cx.strokeStyle='#d0648b'; cx.lineWidth=.8;
-    for(const v of [-1,0,1]){cx.beginPath(); cx.moveTo(v*w*.1,-l*.12); cx.quadraticCurveTo(v*w*.35,-l*.5,v*w*.08,-l*.86); cx.stroke()}
+    if(shade){ cx.globalAlpha=alpha*shade; cx.fillStyle='#b75a7f'; cx.fillRect(-w*1.2,-l,w*2.4,l); }
+    const tg=cx.createRadialGradient(0,-l,0,0,-l*.92,w*1.15); tg.addColorStop(0,'rgba(212,98,140,.5)'); tg.addColorStop(1,'rgba(212,98,140,0)');
+    cx.globalAlpha=alpha*.8; cx.fillStyle=tg; cx.fillRect(-w*1.2,-l,w*2.4,l);
+    const hg=cx.createLinearGradient(-w,0,w,0); hg.addColorStop(.32,'rgba(255,255,255,0)'); hg.addColorStop(.47,'rgba(255,255,255,.55)'); hg.addColorStop(.6,'rgba(255,255,255,0)');
+    cx.globalAlpha=alpha*.7; cx.fillStyle=hg; cx.fillRect(-w*1.2,-l,w*2.4,l*.9);
+    cx.globalAlpha=alpha*.13; cx.strokeStyle='#c76a8e'; cx.lineWidth=.6;
+    for(const v of [-2,-1,1,2]){cx.beginPath(); cx.moveTo(0,-l*.06); cx.quadraticCurveTo(v*w*.3,-l*.5,v*w*.09,-l*.9); cx.stroke()}
     cx.restore();
-    shape(0); cx.globalAlpha=alpha*.7; cx.strokeStyle='#d46e93'; cx.lineWidth=1.15; cx.lineJoin='round'; cx.stroke();
+    shape(0,1); cx.globalAlpha=alpha*.16; cx.strokeStyle='#c46489'; cx.lineWidth=.7; cx.stroke();
   }
   cx.restore(); cx.globalAlpha=1;
 }
 function drawFlower(x,y,s,t,lean,refl){
   const open=.78+bloom*.32;
-  // little leaves under the flower
-  if(!refl){ for(const [a,l] of [[-.55,.34],[0,.42],[.55,.34]]){ cx.save(); cx.translate(x,y+s*.2); cx.rotate(Math.PI+a*(.9+bloom*.15)+Math.sin(t*.8+a)*.03);
-    const gg=cx.createLinearGradient(0,0,0,-s*l); gg.addColorStop(0,'#7f9a5a'); gg.addColorStop(1,'#b5c98d'); cx.fillStyle=gg; cx.globalAlpha=.85;
-    cx.beginPath(); cx.moveTo(0,0); cx.bezierCurveTo(-s*.07,-s*l*.35,-s*.05,-s*l*.75,0,-s*l); cx.bezierCurveTo(s*.05,-s*l*.75,s*.07,-s*l*.35,0,0); cx.fill();
-    cx.globalAlpha=.6; cx.strokeStyle='#5f7a3f'; cx.lineWidth=1; cx.stroke(); cx.beginPath(); cx.moveTo(0,-s*l*.1); cx.lineTo(0,-s*l*.85); cx.globalAlpha=.4; cx.stroke(); cx.restore(); } cx.globalAlpha=1; }
   const draw=row=>{ for(const p of PET){ if(p.row!==row) continue; const sway=Math.sin(t*.9+p.ph)*.025;
-    inkPetal(x+Math.sin(p.a)*s*.04, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l*(1-Math.abs(p.a)*.04*bloom), p.w, PCOL[row], refl?.8:1, refl) } };
+    inkPetal(x+Math.sin(p.a)*s*.04, y+p.dy*s, p.a*open+lean*(1-row*.2)+sway, s*p.l*(1-Math.abs(p.a)*.04*bloom), p.w, PCOL[row], refl?.8:1, refl, row===0?.07:0) } };
   draw(0); draw(1);
   // stamens peeking out of the cup
-  if(!refl){ cx.lineWidth=1.3; for(let i=0;i<11;i++){ const a=-.6+i*.12; const r=s*(.2+(i%2)*.05)*(.8+bloom*.3);
+  if(!refl){ cx.lineWidth=.9; for(let i=0;i<9;i++){ const a=-.6+i*.12; const r=s*(.2+(i%2)*.05)*(.8+bloom*.3);
     const bx=x+Math.sin(a)*s*.05, by=y-s*.2, ex=x+Math.sin(a)*r*1.1, ey=y-s*.36-Math.cos(a)*r*.6;
-    cx.strokeStyle='rgba(214,170,70,.85)'; cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(ex,ey); cx.stroke(); cx.fillStyle='#e8c25a'; cx.beginPath(); cx.arc(ex,ey,1.9,0,6.28); cx.fill(); } }
+    cx.strokeStyle='rgba(205,165,80,.6)'; cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(ex,ey); cx.stroke(); cx.fillStyle='rgba(226,190,95,.85)'; cx.beginPath(); cx.arc(ex,ey,1.3,0,6.28); cx.fill(); } }
   draw(2);
   if(!refl&&bloom>.6){ const gl=cx.createRadialGradient(x,y-s*.4,0,x,y-s*.4,s*1.1); gl.addColorStop(0,'rgba(255,240,245,'+((bloom-.6)*.45).toFixed(3)+')'); gl.addColorStop(1,'rgba(255,240,245,0)'); cx.fillStyle=gl; cx.fillRect(x-s*1.2,y-s*1.5,s*2.4,s*2.4); }
 }
