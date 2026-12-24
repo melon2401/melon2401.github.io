@@ -344,7 +344,7 @@ body.has-cursor #game{cursor:none}
           <p>a phishing-link detector that runs in your browser. trained to catch new phishing it had never seen, not just memorised domains.</p>
           <div class="nums"><div><b>13×</b><span>more brand-new phishing caught than rules alone, 4% → 55%</span></div><div><b>0.89</b><span>roc-auc on domains reported after training</span></div><div><b>0.13%</b><span>false positives on high-risk alerts</span></div></div>
           <p class="how">character n-gram logistic regression, tested on a time-based split, then ported from python to a 350 kb model that runs in the browser.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">scikit-learn</span><span class="chip">logistic regression</span><span class="chip">numpy</span><span class="chip">scipy</span><span class="chip">javascript</span><span class="chip">chrome extension</span><span class="chip">bloom filter</span></div></div>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">scikit-learn</span><span class="chip">javascript</span><span class="chip">chrome extension</span></div></div>
           <div class="acts"><a href="https://melon2401.github.io/hookline/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/hookline" target="_blank" rel="noopener">code ↗</a></div>
         </div>
       </article>
@@ -356,7 +356,7 @@ body.has-cursor #game{cursor:none}
           <p>live event search that only shows real events and real published prices, with no filler and no made-up deals.</p>
           <div class="nums g"><div><b>live</b><span>events pulled straight from ticketmaster</span></div><div><b>hourly</b><span>price snapshots, recorded automatically</span></div><div><b>18</b><span>tests run on every push</span></div></div>
           <p class="how">provider adapters with exponential backoff, a ttl cache for api quotas and fuzzy matching that groups the same show across sellers.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">fastapi</span><span class="chip">postgresql</span><span class="chip">sqlalchemy</span><span class="chip">rest apis</span><span class="chip">httpx</span><span class="chip">javascript</span><span class="chip">github actions</span><span class="chip">render</span></div></div>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">fastapi</span><span class="chip">postgresql</span><span class="chip">github actions</span></div></div>
           <div class="acts"><a href="https://seatscout-ticket-deals.onrender.com" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/seatscout-ticket-deals" target="_blank" rel="noopener">code ↗</a></div>
         </div>
       </article>
@@ -368,7 +368,7 @@ body.has-cursor #game{cursor:none}
           <p>an ai-generated video detector for social clips, built for speed and for keeping false alarms on real videos low.</p>
           <div class="nums"><div><b>0 / 45</b><span>real clips wrongly flagged as ai</span></div><div><b>30 / 30</b><span>“ai-made” calls that were right, on 8 video generators</span></div><div><b>3.7×</b><span>smaller model, 346 → 94 mb</span></div></div>
           <p class="how">converted the open-source waverep vision transformer to onnx, quantized it and ran it inside chrome on webgpu.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">pytorch</span><span class="chip">onnx runtime</span><span class="chip">webgpu</span><span class="chip">vision transformers</span><span class="chip">dinov3</span><span class="chip">hugging face</span><span class="chip">javascript</span><span class="chip">chrome extension</span></div></div>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">pytorch</span><span class="chip">onnx runtime</span><span class="chip">webgpu</span><span class="chip">chrome extension</span></div></div>
           <div class="acts"><a id="unc-live" hidden href="https://melon2401.github.io/uncanny/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/uncanny" target="_blank" rel="noopener">code ↗</a></div>
         </div>
       </article>
@@ -884,7 +884,7 @@ function frogFrame(now,dt){
 }
 
 
-const BUILD='20261225020935';
+const BUILD='20261225021050';
 if(location.hostname.endsWith('github.io')){ const check=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{ v=v.trim();
     if(!v||v===BUILD) return; try{ if(sessionStorage.getItem('b')===v) return; sessionStorage.setItem('b',v) }catch(_){ return }
     await fetch(location.pathname,{cache:'reload'}); location.reload(); }).catch(()=>{});
