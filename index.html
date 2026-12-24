@@ -311,23 +311,23 @@ body.has-cursor #game{cursor:none}
         <button class="row" data-cur="petal"><span class="no">01</span><span class="t">cogitx ai</span><span class="r">ai / ml intern · co-op</span><span class="y">may – aug 2026</span><span class="pm">+</span></button>
         <div class="body"><div>
           <ul>
-            <li>built a rag grocery assistant for a major u.s. grocery chain, replacing hand-written keyword matching with faiss embedding retrieval and migrating the model from qwen-7b to gemma.</li>
-            <li>personalized recommendations with cross-chat preference memory and multi-turn clarifying questions on guest count and dietary needs.</li>
-            <li>evaluated 2 assistant architectures across 200+ multi-turn scenarios, pinpointing failures in portion reasoning, cart edits and context retention.</li>
-            <li>built a grpo reinforcement-learning fine-tuning pipeline in google colab that trains the model to break grocery requests into efficient database lookups.</li>
-            <li>generated 250 html email pages from screenshots with an automated pipeline scored on a 5-criterion rubric.</li>
+            <li>engineered an end-to-end rag shopping agent for a major u.s. grocery chain across 10 product categories, building the vector database, faiss dense retrieval, gemma generation and chat interface.</li>
+            <li>fine-tuned the agent with grpo reinforcement learning to reason over complex requests and decompose them into efficient database queries, adapting an open-source rl training pipeline to grocery search.</li>
+            <li>designed stateful multi-turn reasoning with persistent preference memory and threaded sessions, resolving headcount and dietary limits before recommending products.</li>
+            <li>benchmarked 2 deployed architectures, including a small-language-model workflow, over 200+ multi-turn scenarios, isolating failures in portion reasoning, cart edits and context retention.</li>
+            <li>automated image-to-html generation for marketing emails, producing 250 pages with live brand links.</li>
+            <li>built an earlier ai executive-search tool, integrating search apis and web-scraped candidate data and helping design an llm ranking model based on career trajectory and skill density.</li>
           </ul>
-          <div class="chips"><span class="chip">python</span><span class="chip">rag</span><span class="chip">faiss</span><span class="chip">embeddings</span><span class="chip">gemma</span><span class="chip">qwen-7b</span><span class="chip">grpo</span><span class="chip">rl fine-tuning</span><span class="chip">google colab</span><span class="chip">llm evaluation</span><span class="chip">multi-turn memory</span><span class="chip">html</span></div>
+          <div class="chips"><span class="chip">python</span><span class="chip">rag</span><span class="chip">faiss</span><span class="chip">vector database</span><span class="chip">gemma</span><span class="chip">qwen-7b</span><span class="chip">grpo</span><span class="chip">rl fine-tuning</span><span class="chip">google colab</span><span class="chip">llm evaluation</span><span class="chip">pytorch</span><span class="chip">search apis</span><span class="chip">web scraping</span></div>
         </div></div>
       </div>
       <div class="track">
         <button class="row" data-cur="petal"><span class="no">02</span><span class="t">pragava health</span><span class="r">data science intern</span><span class="y">aug – nov 2024</span><span class="pm">+</span></button>
         <div class="body"><div>
           <ul>
-            <li>processed 5,000+ nhs clinical records into model-ready data for pre-eclampsia risk prediction using python, pandas, numpy and sql.</li>
-            <li>cleaned and normalised the records into one consistent schema.</li>
-            <li>automated checks for missing values, outliers and schema consistency in a reusable validation layer.</li>
-            <li>de-identified patient records and flagged data-quality issues before they reached the risk model.</li>
+            <li>built ml-ready datasets from 5,000+ nhs clinical records for a pre-eclampsia risk prediction model, writing the preprocessing scripts in python (pandas, numpy) and sql.</li>
+            <li>engineered a reusable data-validation pipeline for missing values, outliers and schema mismatches, catching quality issues before they reached model training.</li>
+            <li>normalized and de-identified patient-level data, standardizing model inputs to reduce bias and protect privacy.</li>
           </ul>
           <div class="chips"><span class="chip">python</span><span class="chip">pandas</span><span class="chip">numpy</span><span class="chip">sql</span><span class="chip">data pipelines</span><span class="chip">data validation</span><span class="chip">outlier detection</span><span class="chip">de-identification</span><span class="chip">clinical data</span><span class="chip">risk modelling</span></div>
         </div></div>
@@ -345,9 +345,9 @@ body.has-cursor #game{cursor:none}
         <canvas data-art="click" width="160" height="100"></canvas>
         <div class="meta">
           <div class="top2"><h3>misclick</h3><span class="yr">2026</span></div>
-          <p>sends ai visitors through a website to find where real people would get stuck, then drafts the fix and sends them back in to check it.</p>
-          <div class="nums g"><div><b>8</b><span>kinds of visitor, from rushed to phone to keyboard-only</span></div><div><b>1 line</b><span>of code to watch real visitors live</span></div><div><b>find → fix</b><span>drafted on a copy, then re-tested by the same visitors</span></div></div>
-          <p class="how">llm-driven visitors click, scroll and type in real chromium browsers. dead clicks and errors are measured from the page itself, and a working fix can open as a draft pull request.</p>
+          <p>a customer-retention platform that reads live user behaviour, flags who is struggling before they leave, and drafts the fix for what is losing them.</p>
+          <div class="nums g"><div><b>94%</b><span>of struggling users flagged in simulation, vs 28% for a rage-click rule</span></div><div><b>0</b><span>false alarms across 200 simulated sessions</span></div><div><b>9</b><span>behaviour signals scored in real time</span></div></div>
+          <p class="how">one script tag streams events like dead clicks, form stalls and exit intent into a scoring engine that adapts to each site's baseline. 8 llm-agent personas then test the site in real browsers, and generated patches are re-tested before opening a draft pull request.</p>
           <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">javascript</span><span class="chip">node.js</span><span class="chip">playwright</span><span class="chip">llm agents</span></div></div>
           <div class="acts"><a href="misclick/index.html" target="_blank" rel="noopener">see the demo ↗</a></div>
         </div>
@@ -384,10 +384,10 @@ body.has-cursor #game{cursor:none}
     <h2 class="rv scr" data-text="skills">skills</h2>
     <div class="skills rv">
       <div class="sk-row"><div class="k">languages</div><div class="sk"><button type="button" data-in="cogitx ai · pragava health · uncanny · hookline">python</button><button type="button" data-in="misclick · uncanny · hookline">javascript</button><button type="button" data-in="pragava health">sql</button><button type="button">java</button><button type="button">c</button><button type="button">c++</button><button type="button">c#</button><button type="button">racket</button><button type="button" data-in="misclick · uncanny · hookline">html / css</button></div></div>
-      <div class="sk-row"><div class="k">models</div><div class="sk"><button type="button" data-in="cogitx ai">gemma</button><button type="button" data-in="cogitx ai">qwen-7b</button><button type="button" data-in="misclick">claude api</button><button type="button" data-in="uncanny">waverep vit</button><button type="button" data-in="uncanny">dinov3</button><button type="button" data-in="hookline">gradient-boosted trees</button><button type="button" data-in="uncanny · hookline">logistic regression</button><button type="button" data-in="cogitx ai">word2vec</button></div></div>
-      <div class="sk-row"><div class="k">ml + llms</div><div class="sk"><button type="button" data-in="cogitx ai">rag</button><button type="button" data-in="cogitx ai">grpo / rl fine-tuning</button><button type="button" data-in="misclick">llm agents</button><button type="button" data-in="cogitx ai">faiss</button><button type="button" data-in="cogitx ai">embeddings</button><button type="button" data-in="cogitx ai">llm evaluation</button><button type="button" data-in="uncanny">pytorch</button><button type="button" data-in="uncanny · hookline">scikit-learn</button><button type="button" data-in="hookline">lightgbm</button><button type="button" data-in="uncanny">hugging face transformers</button><button type="button" data-in="uncanny">onnx runtime</button><button type="button" data-in="uncanny">webgpu</button><button type="button" data-in="uncanny">quantization</button></div></div>
-      <div class="sk-row"><div class="k">data</div><div class="sk"><button type="button" data-in="pragava health">pandas</button><button type="button" data-in="pragava health · uncanny · hookline">numpy</button><button type="button" data-in="hookline">scipy</button><button type="button" data-in="pragava health">data validation</button><button type="button">postgresql</button></div></div>
-      <div class="sk-row"><div class="k">backend + web</div><div class="sk"><button type="button" data-in="misclick">node.js</button><button type="button" data-in="misclick">playwright</button><button type="button">fastapi</button><button type="button">sqlalchemy</button><button type="button" data-in="misclick">rest apis</button><button type="button" data-in="uncanny · hookline">chrome extensions</button></div></div>
+      <div class="sk-row"><div class="k">models</div><div class="sk"><button type="button" data-in="cogitx ai">gemma</button><button type="button" data-in="cogitx ai">qwen-7b</button><button type="button" data-in="misclick">claude api</button><button type="button" data-in="uncanny">waverep vit</button><button type="button" data-in="uncanny">dinov3</button><button type="button" data-in="hookline">gradient-boosted trees</button><button type="button" data-in="uncanny · hookline">logistic regression</button><button type="button" data-in="cogitx ai">word2vec</button><button type="button" data-in="cogitx ai">seq2seq</button></div></div>
+      <div class="sk-row"><div class="k">ml + llms</div><div class="sk"><button type="button" data-in="cogitx ai">rag</button><button type="button" data-in="cogitx ai">grpo / rl fine-tuning</button><button type="button" data-in="misclick">llm agents</button><button type="button" data-in="cogitx ai">faiss</button><button type="button" data-in="cogitx ai">embeddings</button><button type="button" data-in="cogitx ai">llm evaluation</button><button type="button" data-in="cogitx ai · uncanny">pytorch</button><button type="button" data-in="uncanny · hookline">scikit-learn</button><button type="button" data-in="hookline">lightgbm</button><button type="button" data-in="uncanny">hugging face transformers</button><button type="button" data-in="uncanny">onnx runtime</button><button type="button" data-in="uncanny">webgpu</button><button type="button" data-in="uncanny">quantization</button></div></div>
+      <div class="sk-row"><div class="k">data</div><div class="sk"><button type="button" data-in="pragava health">pandas</button><button type="button" data-in="pragava health · uncanny · hookline">numpy</button><button type="button" data-in="hookline">scipy</button><button type="button" data-in="pragava health">data validation</button><button type="button" data-in="cogitx ai">vector databases</button><button type="button" data-in="cogitx ai">web scraping</button><button type="button" data-in="misclick">behavioural analytics</button><button type="button">postgresql</button></div></div>
+      <div class="sk-row"><div class="k">backend + web</div><div class="sk"><button type="button" data-in="misclick">node.js</button><button type="button" data-in="misclick">playwright</button><button type="button">fastapi</button><button type="button">sqlalchemy</button><button type="button" data-in="cogitx ai · misclick">rest apis</button><button type="button" data-in="uncanny · hookline">chrome extensions</button></div></div>
       <div class="sk-row"><div class="k">tools</div><div class="sk"><button type="button" data-in="misclick · uncanny · hookline">git</button><button type="button">github actions</button><button type="button" data-in="cogitx ai">google colab</button><button type="button">render</button><button type="button">azure</button></div></div>
     </div>
     <div class="sk-note" id="sknote" aria-live="polite">hover any skill to see where i used it</div>
@@ -906,7 +906,7 @@ function frogFrame(now,dt){
 }
 
 
-const BUILD='20261225040539';
+const BUILD='20261225042216';
 if(location.hostname.endsWith('github.io')){ const check=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{ v=v.trim();
     if(!v||v===BUILD) return; try{ if(sessionStorage.getItem('b')===v) return; sessionStorage.setItem('b',v) }catch(_){ return }
     await fetch(location.pathname,{cache:'reload'}); location.reload(); }).catch(()=>{});
