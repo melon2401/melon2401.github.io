@@ -346,10 +346,10 @@ body.has-cursor #game{cursor:none}
         <div class="meta">
           <div class="top2"><h3>misclick</h3><span class="yr">2026</span></div>
           <p>a customer-retention platform that reads live user behaviour, flags who is struggling before they leave, and drafts the fix for what is losing them.</p>
-          <div class="nums g"><div><b>94%</b><span>of struggling users flagged in simulation, vs 28% for a rage-click rule</span></div><div><b>0</b><span>false alarms across 200 simulated sessions</span></div><div><b>9</b><span>behaviour signals scored in real time</span></div></div>
+          <div class="nums g"><div><b>84%</b><span>of struggling users flagged in simulation, vs 34% for a rage-click rule</span></div><div><b>0</b><span>false alarms across 200 simulated sessions</span></div><div><b>9</b><span>behaviour signals scored in real time</span></div></div>
           <p class="how">one script tag streams events like dead clicks, form stalls and exit intent into a scoring engine that adapts to each site's baseline. 8 llm-agent personas then test the site in real browsers, and generated patches are re-tested before opening a draft pull request.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">javascript</span><span class="chip">node.js</span><span class="chip">playwright</span><span class="chip">llm agents</span></div></div>
-          <div class="acts"><a href="misclick/index.html" target="_blank" rel="noopener">see the demo ↗</a></div>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">javascript</span><span class="chip">node.js</span><span class="chip">playwright</span><span class="chip">llm agents</span><span class="chip">claude api</span><span class="chip">ollama</span></div></div>
+          <div class="acts"><a href="misclick/index.html" target="_blank" rel="noopener">see the demo ↗</a><a href="https://github.com/melon2401/misclick" target="_blank" rel="noopener">code ↗</a></div>
         </div>
       </article>
       <article class="card rv" data-cur="scan" data-tag="UNCANNY · AI VIDEO">
@@ -357,11 +357,11 @@ body.has-cursor #game{cursor:none}
         <canvas data-art="eye" width="160" height="100"></canvas>
         <div class="meta">
           <div class="top2"><h3>uncanny</h3><span class="yr">2026</span></div>
-          <p>an ai-generated video detector for shorts, reels and tiktoks, built to run fully on your device and to keep false alarms on real videos low.</p>
-          <div class="nums"><div><b>27 / 29</b><span>“ai” verdicts correct on 175 unseen clips</span></div><div><b>2.5%</b><span>of real videos wrongly flagged</span></div><div><b>3.7×</b><span>smaller model, 346 → 94 mb</span></div></div>
+          <p>an ai-generated video detector for shorts, reels and tiktoks, built to run fully on your device and tuned for precision, so real videos rarely get called ai.</p>
+          <div class="nums"><div><b>0 / 120</b><span>real shorts wrongly called ai</span></div><div><b>210</b><span>unseen clips tested, incl. sora 2, veo 3.1 and kling 2.6</span></div><div><b>3.7×</b><span>smaller model, 346 → 94 mb</span></div></div>
           <p class="how">converted the open-source waverep vision transformer from pytorch to quantized onnx and ran it inside chrome on webgpu, scoring the whole frame across six moments of a clip.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">pytorch</span><span class="chip">onnx runtime</span><span class="chip">webgpu</span><span class="chip">chrome extension</span></div></div>
-          <div class="acts"><a id="unc-live" hidden href="https://melon2401.github.io/uncanny/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/uncanny" target="_blank" rel="noopener">code ↗</a></div>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">pytorch</span><span class="chip">onnx runtime</span><span class="chip">webgpu</span><span class="chip">javascript</span><span class="chip">chrome extension</span></div></div>
+          <div class="acts"><a href="https://melon2401.github.io/uncanny/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/uncanny" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/melon2401/uncanny/blob/main/docs/SHORTS-TEST.md" target="_blank" rel="noopener">test results ↗</a></div>
         </div>
       </article>
       <article class="card rv" data-cur="scan" data-tag="HOOKLINE · LIVE">
@@ -370,10 +370,10 @@ body.has-cursor #game{cursor:none}
         <div class="meta">
           <div class="top2"><h3>hookline</h3><span class="yr">2026</span></div>
           <p>a chrome extension that marks phishing links before you click them and stays quiet about the rest.</p>
-          <div class="nums"><div><b>36 → 87%</b><span>of phishing caught, on sites first reported after training</span></div><div><b>0.99</b><span>roc-auc on a time-based split</span></div><div><b>0.8%</b><span>of ordinary links flagged</span></div></div>
-          <p class="how">n-gram and gradient-boosted models built on 600k+ links and tested on 76k it hadn't seen. links are scored on your own computer and risky clicks are held until you decide.</p>
-          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">lightgbm</span><span class="chip">scikit-learn</span><span class="chip">chrome extension</span></div></div>
-          <div class="acts"><a href="https://melon2401.github.io/hookline/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/hookline" target="_blank" rel="noopener">code ↗</a></div>
+          <div class="nums"><div><b>36 → 89%</b><span>of phishing caught, on sites first reported after training</span></div><div><b>0.99</b><span>roc-auc on a time-based split</span></div><div><b>0.8%</b><span>of ordinary links flagged</span></div></div>
+          <p class="how">n-gram and gradient-boosted models built on 600k+ links and tested on 76k it hadn't seen. links are scored on your own computer, scam lists refresh every three hours, and risky clicks are held until you decide.</p>
+          <div class="stack"><span class="k">built with</span><div class="chips"><span class="chip">python</span><span class="chip">lightgbm</span><span class="chip">scikit-learn</span><span class="chip">numpy</span><span class="chip">javascript</span><span class="chip">chrome extension</span></div></div>
+          <div class="acts"><a href="https://melon2401.github.io/hookline/" target="_blank" rel="noopener">try it ↗</a><a href="https://github.com/melon2401/hookline" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/melon2401/hookline/blob/main/docs/MODEL.md" target="_blank" rel="noopener">test results ↗</a></div>
         </div>
       </article>
     </div>
@@ -384,7 +384,7 @@ body.has-cursor #game{cursor:none}
     <h2 class="rv scr" data-text="skills">skills</h2>
     <div class="skills rv">
       <div class="sk-row"><div class="k">languages</div><div class="sk"><button type="button" data-in="cogitx ai · pragava health · uncanny · hookline">python</button><button type="button" data-in="misclick · uncanny · hookline">javascript</button><button type="button" data-in="pragava health">sql</button><button type="button">java</button><button type="button">c</button><button type="button">c++</button><button type="button">c#</button><button type="button">racket</button><button type="button" data-in="misclick · uncanny · hookline">html / css</button></div></div>
-      <div class="sk-row"><div class="k">models</div><div class="sk"><button type="button" data-in="cogitx ai">gemma</button><button type="button" data-in="cogitx ai">qwen-7b</button><button type="button" data-in="misclick">claude api</button><button type="button" data-in="uncanny">waverep vit</button><button type="button" data-in="uncanny">dinov3</button><button type="button" data-in="hookline">gradient-boosted trees</button><button type="button" data-in="uncanny · hookline">logistic regression</button><button type="button" data-in="cogitx ai">word2vec</button><button type="button" data-in="cogitx ai">seq2seq</button></div></div>
+      <div class="sk-row"><div class="k">models</div><div class="sk"><button type="button" data-in="cogitx ai">gemma</button><button type="button" data-in="cogitx ai">qwen-7b</button><button type="button" data-in="misclick">claude api</button><button type="button" data-in="misclick">ollama</button><button type="button" data-in="uncanny">waverep vit</button><button type="button" data-in="uncanny">dinov3</button><button type="button" data-in="hookline">gradient-boosted trees</button><button type="button" data-in="uncanny · hookline">logistic regression</button><button type="button" data-in="cogitx ai">word2vec</button><button type="button" data-in="cogitx ai">seq2seq</button></div></div>
       <div class="sk-row"><div class="k">ml + llms</div><div class="sk"><button type="button" data-in="cogitx ai">rag</button><button type="button" data-in="cogitx ai">grpo / rl fine-tuning</button><button type="button" data-in="misclick">llm agents</button><button type="button" data-in="cogitx ai">faiss</button><button type="button" data-in="cogitx ai">embeddings</button><button type="button" data-in="cogitx ai">llm evaluation</button><button type="button" data-in="cogitx ai · uncanny">pytorch</button><button type="button" data-in="uncanny · hookline">scikit-learn</button><button type="button" data-in="hookline">lightgbm</button><button type="button" data-in="uncanny">hugging face transformers</button><button type="button" data-in="uncanny">onnx runtime</button><button type="button" data-in="uncanny">webgpu</button><button type="button" data-in="uncanny">quantization</button></div></div>
       <div class="sk-row"><div class="k">data</div><div class="sk"><button type="button" data-in="pragava health">pandas</button><button type="button" data-in="pragava health · uncanny · hookline">numpy</button><button type="button" data-in="hookline">scipy</button><button type="button" data-in="pragava health">data validation</button><button type="button" data-in="cogitx ai">vector databases</button><button type="button" data-in="cogitx ai">web scraping</button><button type="button" data-in="misclick">behavioural analytics</button><button type="button">postgresql</button></div></div>
       <div class="sk-row"><div class="k">backend + web</div><div class="sk"><button type="button" data-in="misclick">node.js</button><button type="button" data-in="misclick">playwright</button><button type="button">fastapi</button><button type="button">sqlalchemy</button><button type="button" data-in="cogitx ai · misclick">rest apis</button><button type="button" data-in="uncanny · hookline">chrome extensions</button></div></div>
@@ -851,7 +851,7 @@ $$('.sk button').forEach(b=>{ b.dataset.cur='petal';
   b.addEventListener('mouseenter',on); b.addEventListener('focus',on); b.addEventListener('click',on); });
 $('.skills').addEventListener('mouseleave',()=>{ $$('.sk button.on').forEach(x=>x.classList.remove('on')); note.textContent=note0 });
 // uncanny demo link appears by itself once that page is live
-if(location.hostname.endsWith('github.io')) fetch('/uncanny/',{method:'HEAD'}).then(r=>{ if(r.ok) $('#unc-live').hidden=false }).catch(()=>{});
+
 
 /* ---------- reveal + nav + scroll log ---------- */
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); rio.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -906,7 +906,7 @@ function frogFrame(now,dt){
 }
 
 
-const BUILD='20261225042216';
+const BUILD='20261226050822';
 if(location.hostname.endsWith('github.io')){ const check=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{ v=v.trim();
     if(!v||v===BUILD) return; try{ if(sessionStorage.getItem('b')===v) return; sessionStorage.setItem('b',v) }catch(_){ return }
     await fetch(location.pathname,{cache:'reload'}); location.reload(); }).catch(()=>{});
