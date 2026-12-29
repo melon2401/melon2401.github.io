@@ -315,7 +315,7 @@ body.has-cursor #game{cursor:none}
             <li>adapted an open-source grpo reinforcement learning pipeline to fine-tune slms for complex grocery search, query decomposition and efficient database retrieval.</li>
             <li>added multi-turn reasoning with persistent preference memory to handle serving sizes and dietary constraints.</li>
             <li>benchmarked 2 deployed ai architectures across 200+ multi-turn scenarios, identifying failure modes in portion estimation, cart manipulation and context retention.</li>
-            <li>profiled llm inference in c++, cuda, pytorch, vllm and llama.cpp and tested kv-cache quantization, reaching 3.18× the end-to-end throughput of an fp16 cache in a 16-user test while matching int8 kv-cache performance.</li>
+            <li>profiled llm inference in c++, cuda, pytorch, vllm and llama.cpp and applied kv-cache quantization, achieving 3.18× the throughput of an fp16 kv cache at 16 concurrent users.</li>
             <li>built etl pipelines in python, azure data factory and microsoft fabric, combining sap records, data from rtos-based devices and enterprise databases to power llm-driven text-to-sql.</li>
             <li>engineered real-time telemetry pipelines with azure iot hub and microsoft fabric for industrial boiler monitoring.</li>
             <li>automated image-to-html conversion for 250 marketing pages with working brand links, and co-designed an llm candidate-ranking model for an executive search platform.</li>
@@ -907,7 +907,7 @@ function frogFrame(now,dt){
 }
 
 
-const BUILD='20261229190147';
+const BUILD='20261229190342';
 if(location.hostname.endsWith('github.io')){ const check=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{ v=v.trim();
     if(!v||v===BUILD) return; try{ if(sessionStorage.getItem('b')===v) return; sessionStorage.setItem('b',v) }catch(_){ return }
     await fetch(location.pathname,{cache:'reload'}); location.reload(); }).catch(()=>{});
